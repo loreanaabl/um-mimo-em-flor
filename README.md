@@ -10,7 +10,7 @@
 
 ## Como funciona
 
-O desenho é feito em SVG e as partículas são animadas em Canvas. A animação corre no navegador. O postal usa apenas ficheiros locais e dispensa contas, instalação, serviços de IA e ferramentas de análise de visitas.
+O postal usa o desenho em SVG para criar uma nuvem de partículas. Cada ponto da planta, das flores e do vaso reage ao toque e volta ao seu lugar. A animação usa WebGL ou Canvas 2D e a dedicatória surge ao fim de cerca de quatro segundos. A animação corre no navegador. O postal usa apenas ficheiros locais e dispensa contas, instalação, serviços de IA e ferramentas de análise de visitas.
 
 Para experimentar o postal no computador, abre `index.html` num navegador. Para o servir por HTTP, podes executar `python3 -m http.server 8000 --bind 127.0.0.1` na pasta do projeto e abrir [a página local](http://127.0.0.1:8000/).
 

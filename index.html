@@ -7,11 +7,12 @@
   <title>Um Mimo em Flor</title>
   <link rel="icon" href="data:,">
   <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="postal.css?v=2">
-  <script defer src="postal.js?v=2"></script>
+  <link rel="stylesheet" href="postal.css?v=3">
+  <script defer src="postal.js?v=3"></script>
 </head>
 <body data-stage="start" data-step="0" data-face="smile">
   <main>
+    <canvas id="pollen" aria-hidden="true"></canvas>
     <h1>
       <svg viewBox="0 0 64 30" aria-hidden="true">
         <g id="folha" fill="currentColor">
@@ -24,23 +25,9 @@
       <svg viewBox="0 0 64 30" aria-hidden="true"><use href="#folha"/></svg>
     </h1>
     <div class="scene">
-      <canvas id="aurora" aria-hidden="true"></canvas>
       <svg id="cactus" viewBox="0 0 560 560" role="img" aria-labelledby="plant-title" xmlns="http://www.w3.org/2000/svg">
         <title id="plant-title">Cato-de-Natal de caules verdes achatados e dentados, num vaso de terracota com um laço vermelho.</title>
         <defs>
-          <linearGradient id="fuse" x1="0" x2="0" y1="0" y2="560" gradientUnits="userSpaceOnUse">
-            <stop id="m0" stop-color="#000"/><stop id="m1" offset="1" stop-color="#fff"/>
-          </linearGradient>
-          <radialGradient id="trail-light">
-            <stop stop-color="#000"/><stop offset=".46" stop-color="#141414"/><stop offset="1" stop-color="white"/>
-          </radialGradient>
-          <mask id="fuse-mask" maskUnits="userSpaceOnUse" x="-80" y="-80" width="720" height="720">
-            <rect x="-80" y="-80" width="720" height="720" fill="url(#fuse)"/>
-          </mask>
-          <mask id="touch-mask" maskUnits="userSpaceOnUse" x="-80" y="-80" width="720" height="720">
-            <rect x="-80" y="-80" width="720" height="720" fill="white"/>
-            <circle id="touch-light" cx="30" cy="30" r="0" fill="url(#trail-light)"/>
-          </mask>
           <radialGradient id="raspberry" cx=".33" cy=".24" r=".8">
             <stop stop-color="#ffb5c5"/>
             <stop offset=".31" stop-color="#ff839d"/>
@@ -153,10 +140,6 @@
         <linearGradient id="knot" x2=".15" y2=".95">
           <stop stop-color="#ed8375"/><stop offset=".4" stop-color="#bb3445"/><stop offset="1" stop-color="#631522"/>
         </linearGradient>
-        <radialGradient id="aqua" cx=".28" cy=".35" r=".72">
-          <stop stop-color="#fffeef"/><stop offset=".45" stop-color="#9dcedf"/><stop offset="1" stop-color="#468c9f"/>
-        </radialGradient>
-        <path id="drop" d="M0-15C0-11-8-5-8 1A8 8 0 0 0 8 1C8-4 1-11 0-15" fill="url(#aqua)"/>
         <linearGradient id="rose" x2=".93" y2=".3">
             <stop stop-color="#ffacc6"/><stop offset=".34" stop-color="#ff79ad"/><stop offset=".8" stop-color="#e2207f"/><stop offset="1" stop-color="#ad145f"/>
           </linearGradient>
@@ -353,14 +336,7 @@
         </g>
         </g>
         </g>
-        <g id="touch-hearts" aria-hidden="true"></g>
-        <g id="water" aria-hidden="true">
-          <use href="#drop" x="202" y="215"/><use href="#drop" x="247" y="238"/><use href="#drop" x="316" y="177"/>
-          <use href="#drop" x="368" y="224"/><use href="#drop" x="278" y="274"/><use href="#drop" x="228" y="180"/>
-          <use href="#drop" x="301" y="199"/><use href="#drop" x="336" y="266"/><use href="#drop" x="183" y="260"/>
-        </g>
       </svg>
-      <canvas id="pollen" aria-hidden="true"></canvas>
       <button type="button" id="caress" class="stroke" aria-label="Acariciar a planta" aria-describedby="hint-text"></button>
     </div>
     <section class="dedication" aria-live="polite" aria-relevant="additions text">

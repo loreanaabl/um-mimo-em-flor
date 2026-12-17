@@ -56,6 +56,8 @@ h1 {
   letter-spacing:-.037em;
   z-index:2;
 }
+h1 {transition: opacity .42s ease-out}
+body[data-stage="start"]:not([data-landed]) h1 {opacity:0}
 h1 svg { width:1.55em; height:.86em; color:var(--gold); }
 h1 svg:last-child { transform:scaleX(-1) }
 .scene {
@@ -69,18 +71,24 @@ h1 svg:last-child { transform:scaleX(-1) }
   user-select:none;
 }
 #cactus { display:block; position:relative; width:100%; height:100%; overflow:visible; }
-.scene canvas, .scene::before, .scene::after {
+.scene::before, .scene::after {
   pointer-events:none;
   position:absolute;
 }
-.scene canvas {
-  top:-17%;
-  left:50%;
-  height:136%;
-  transform:translateX(-50%);
+#pollen {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+  pointer-events:none;
 }
-#aurora {width:min(100vw,290%);height:max(136%,100svh)}
-#pollen {width:156%;}
+body:not([data-renderer="svg"]) #cactus {opacity:0}
+body:not([data-renderer="svg"]) #cactus * {animation:none}
+body[data-renderer="svg"] #pollen {display:none}
+.dedication, .repeat {z-index:2}
+.scene::after {transition:opacity .55s}
+body[data-stage="start"]:not([data-landed]) .scene::after {opacity:0}
 .scene::before {
   content:"";
   inset:-14% -24% -6%;
@@ -100,7 +108,7 @@ h1 svg:last-child { transform:scaleX(-1) }
     radial-gradient(ellipse, #b9783c3b 12%, transparent 68%);
   filter:blur(3px);
 }
-#water, .bud, .flower { opacity:0 }
+.bud, .flower { opacity:0 }
 [data-stage="growing"] .sprouted .bud, [data-stage="buds"] .bud,
 [data-stage="opening"] .bud, [data-stage="bloom"] .flower { opacity:1 }
 body[data-stage="start"]:not([data-ready]) #foliage { opacity:0 }
@@ -126,13 +134,13 @@ body[data-stage="start"]:not([data-ready]) #foliage { opacity:0 }
   appearance: none;
   -webkit-appearance: none;
   position: absolute;
-  inset: 3% 3% 2%;
-  width: 94%;
-  height: 95%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   padding: 0;
   background: transparent;
   border: 0;
-  border-radius: 35%;
+  border-radius: 6%;
   cursor: grab;
   touch-action: pinch-zoom;
   -webkit-touch-callout: none;
@@ -147,7 +155,7 @@ body[data-stage="start"]:not([data-ready]) #foliage { opacity:0 }
 [data-petting] #face :is(.smile, .rest, .gasp, #gaze) { display: none; }
 [data-petting] #face :is(.squint, .grin) { display: inline; }
 [data-petting] #face .cheeks { transform: translateY(-5px) scale(1.08); }
-#touch-hearts use { transform-origin: 0 0; }
+
 
 @keyframes blink {
   0%, 32%, 36%, 85%, 89%, 100% { transform: scaleY(1); }
@@ -185,7 +193,7 @@ p { margin:0 auto }
   flex-direction:column;
   align-items:center;
   gap:1.5em;
-  animation:appear .45s .08s both;
+  animation:appear .4s 1.17s both;
 }
 .hint svg {width:31px;height:31px;fill:none;stroke:#94612c;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;animation:swish 3s ease-in-out infinite}
 .hint::before, .hint::after {
@@ -204,7 +212,7 @@ p { margin:0 auto }
 .hint::after{animation:ripple 3s infinite; background:none}
 @keyframes ripple {from{opacity:1;transform:translate(-50%,-50%) scale(.86)}to{opacity:0;transform:translate(-50%,-50%) scale(1.48)}}
 @keyframes swish {0%,100%{transform:translateX(-4px) rotate(-8deg)}50%{transform:translateX(4px) rotate(6deg)}}
-[data-stage="opening"] .hint {animation:away .38s 1s both}
+[data-stage="opening"] .hint {animation:away .36s 1.16s both}
 [data-stage="bloom"] .hint,body:not([data-stage="bloom"]) .letter {display:none}
 #line,#now { font:500 1.33em/1.17 var(--book);letter-spacing:-.024em;color:#1c422e }
 #message span {display:block}
@@ -271,8 +279,6 @@ p { margin:0 auto }
   .hint{--above:0px;font-size:16px}
   body:not([data-stage="bloom"]) .dedication{margin-top:42px}
   .repeat{top:23px}
-  .scene canvas#aurora{width:205%;height:136%;mask-image:linear-gradient(to right,#000 63%,transparent 87%)}
-  .scene canvas#pollen{mask-image:linear-gradient(to right,#000 78%,transparent 96%)}
   #line,#now{font-size:1.36em;line-height:1.22}
   #words{margin-top:1.1em}
   #words p+p{margin-top:.7em}
@@ -283,10 +289,12 @@ p { margin:0 auto }
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
+  body[data-stage="start"]:not([data-landed]) h1{opacity:1}
   [data-stage="bloom"] .repeat{display:none}
 }
 @media(scripting:none){
   .hint,.stroke{display:none}
+  body[data-stage="start"]:not([data-landed]) h1{opacity:1}
   body:not([data-stage="bloom"]) .letter {display:block}
-  body[data-stage="start"]:not([data-ready]) #foliage,.flower {opacity:1}
+  body:not([data-renderer="svg"]) #cactus,body[data-stage="start"]:not([data-ready]) #foliage,.flower {opacity:1}
 }
