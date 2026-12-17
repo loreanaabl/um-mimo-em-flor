@@ -185,7 +185,7 @@ p { margin:0 auto }
   flex-direction:column;
   align-items:center;
   gap:1.5em;
-  animation:appear 1s .35s both;
+  animation:appear .45s .08s both;
 }
 .hint svg {width:31px;height:31px;fill:none;stroke:#94612c;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;animation:swish 3s ease-in-out infinite}
 .hint::before, .hint::after {
@@ -204,7 +204,7 @@ p { margin:0 auto }
 .hint::after{animation:ripple 3s infinite; background:none}
 @keyframes ripple {from{opacity:1;transform:translate(-50%,-50%) scale(.86)}to{opacity:0;transform:translate(-50%,-50%) scale(1.48)}}
 @keyframes swish {0%,100%{transform:translateX(-4px) rotate(-8deg)}50%{transform:translateX(4px) rotate(6deg)}}
-[data-stage="opening"] .hint {animation:away 1s 2.45s both}
+[data-stage="opening"] .hint {animation:away .38s 1s both}
 [data-stage="bloom"] .hint,body:not([data-stage="bloom"]) .letter {display:none}
 #line,#now { font:500 1.33em/1.17 var(--book);letter-spacing:-.024em;color:#1c422e }
 #message span {display:block}
@@ -217,8 +217,8 @@ p { margin:0 auto }
 .wish svg {width:.59em;height:.59em;transform:rotate(8deg)}
 #words .signature {margin-top:.24em;font-size:.94em;color:#59624d}
 .signature svg {width:1em;height:1em;vertical-align:-.16em;transform:rotate(9deg);fill:none;stroke:var(--rose);stroke-width:1.95;stroke-linejoin:round}
-.letter {animation:appear .72s both}
-#words {animation:appear .86s .35s both}
+.letter {animation:appear .32s both}
+#words {animation:appear .36s .08s both}
 @keyframes appear {from{opacity:0;transform:translateY(7px)} to{opacity:1;transform:translateY(0)}}
 @keyframes away {from{opacity:1}to{opacity:0}}
 .repeat {
@@ -235,7 +235,7 @@ p { margin:0 auto }
   cursor:pointer;
   border-radius:50%;
 }
-[data-stage="bloom"] .repeat {display:block; animation:appear 1s .75s both}
+[data-stage="bloom"] .repeat {display:block; animation:appear .4s .3s both}
 .repeat:hover,.repeat:focus-visible {background:#e8dfc98c}
 .repeat svg {display:block; width:100%;height:100%}
 @media(max-width:480px){

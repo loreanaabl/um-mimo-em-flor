@@ -100,10 +100,11 @@
     color:select(gold),r:random()**2*4+.9
   }));
   function ambient(t){
+    const growth=growthAt(t);
     back.clear();
     const strength=.94+.09*Math.cos(t*1.6)+.21*Math.sin(t*.61)**2;
-    const h=still()?1:ease((t+.1)/2.3);
-    const rose=still()?1:ease((t-6.3)/4.5);
+    const h=still()?1:ease((growth+.1)/2.3);
+    const rose=still()?1:ease((growth-6.3)/4.5);
     for(const f of freckles){
       const x=f.x+14*Math.sin(t*.22+f.z), y=f.y+17*Math.cos(t*.43+f.z);
       const a=.5+.46*Math.cos(f.z+t*1.49);
@@ -158,8 +159,8 @@
         else bead(sky,x+3*Math.sin(j),y+3*Math.cos(j*2.7),2.6*(1-j/75),gold[j%7],a);
       }
     }
-    if(sky.mobile && t<finish && !still()){
-      const fade=.76*(1-ease((t-8.6)/2.45));
+    if(sky.mobile && growth<finish && !still()){
+      const fade=.76*(1-ease((growth-8.6)/2.45));
       const w=sky.radius*2;
       const y0=sky.bottom-86;
       for (let j=0;j<800;j++){
@@ -303,12 +304,12 @@
     [135,225],[242,163],[309,109],[214,294],[351,218],[443,273],[386,348],[173,373],
     [156,417],[402,383],[204,509],[117,311],[220,178],[304,237],[343,291],[191,279],[367,194]
   ];
-  function glitter(t) {
+  function glitter(t,growth) {
     let i=0;
     for(const [x,y] of gleams){
       const s=t*1.78+(i++*3.7);
       const b=((Math.cos(s)+1)*.5)**12;
-      if(b>.05 && (y>375 || t>2.65))light(ink,spark,x,y,12+23*b,b*.8);
+      if(b>.05 && (y>375 || growth>2.65))light(ink,spark,x,y,12+23*b,b*.8);
     }
   }
   function resize(){
@@ -317,8 +318,10 @@
   }
   window.addEventListener('resize',resize);
 
-  // O tempo é medido só enquanto o postal está visível. Nenhum gesto é obrigatório.
+  // Só o crescimento segue esta escala. O pólen e as carícias mantêm o ritmo natural.
+  const bloomSeconds=4;
   const budAt=3.45, budsReady=5.75, openAt=7.1, finish=11.42;
+  const growthAt=seconds=>finish*(seconds/bloomSeconds);
   const blossoms=tips.map((tip,i)=>{
     const flower=tip.querySelector('.flower'), bud=tip.querySelector('.bud');
     const use=flower.querySelector('use');
@@ -400,25 +403,27 @@
   }
   function paint(now){
     if(document.hidden)return;
-    const delta=previous?Math.min(.15,(now-previous)/1000):0;
+    // Contar o tempo visível, mesmo quando o telemóvel salta fotogramas.
+    const delta=previous?(now-previous)/1000:0;
     previous=now;
     elapsed+=delta;
     const t=elapsed;
+    const growth=growthAt(t);
     if(still()){
-      flying.length=0;elapsed=finish;front.clear();finishNow();ambient(4);return;
+      flying.length=0;elapsed=bloomSeconds;front.clear();finishNow();ambient(bloomSeconds);return;
     }
     if(!cold) {
       try {
         const l=pointerLight;
         l.power=mix(l.power,clip(1.7-(t-l.stamp)*2.8),1-Math.exp(-delta*14));
         front.clear();
-        if(t<finish+1 || !paint.last || t-paint.last>.042){ambient(t);paint.last=t}
-        form(t);glitter(t);flutter(t);
+        if(t<bloomSeconds+1 || !paint.last || t-paint.last>.042){ambient(t);paint.last=t}
+        form(growth);glitter(t,growth);flutter(t);
       } catch {
         cold=true;front.clear();stems.removeAttribute('mask');
       }
     }
-    grow(t);
+    grow(growth);
     frameId=requestAnimationFrame(paint);
   }
   function play(){
