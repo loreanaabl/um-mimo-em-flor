@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FBF7EF">
+  <title>Um Mimo em Flor</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="postal.css">
+  <script defer src="postal.js"></script>
+</head>
+<body data-stage="start" data-step="0" data-face="smile">
+  <main>
+    <h1>
+      <svg viewBox="0 0 64 30" aria-hidden="true">
+        <g id="folha" fill="currentColor">
+          <path d="M56 19C45 13 27 9 10 16" stroke="currentColor" stroke-width="1" fill="none"/>
+          <path d="M40 14Q27 14 23 5Q33 4 40 14M47 16Q37 17 31 25Q43 24 47 16M28 13Q19 22 13 19Q19 12 28 13M54 18Q44 13 43 7Q53 10 54 18"/>
+          <circle cx="7" cy="17" r="1.75"/><circle cx="17" cy="9" r="1.35"/>
+        </g>
+      </svg>
+      Um Mimo em Flor
+      <svg viewBox="0 0 64 30" aria-hidden="true"><use href="#folha"/></svg>
+    </h1>
+    <div class="scene">
+      <canvas id="aurora" aria-hidden="true"></canvas>
+      <svg id="cactus" viewBox="0 0 560 560" role="img" aria-labelledby="plant-title" xmlns="http://www.w3.org/2000/svg">
+        <title id="plant-title">Cato-de-Natal de caules verdes achatados e dentados, num vaso de terracota com um laço vermelho.</title>
+        <defs>
+          <linearGradient id="fuse" x1="0" x2="0" y1="0" y2="560" gradientUnits="userSpaceOnUse">
+            <stop id="m0" stop-color="#000"/><stop id="m1" offset="1" stop-color="#fff"/>
+          </linearGradient>
+          <radialGradient id="trail-light">
+            <stop stop-color="#000"/><stop offset=".46" stop-color="#141414"/><stop offset="1" stop-color="white"/>
+          </radialGradient>
+          <mask id="fuse-mask" maskUnits="userSpaceOnUse" x="-80" y="-80" width="720" height="720">
+            <rect x="-80" y="-80" width="720" height="720" fill="url(#fuse)"/>
+          </mask>
+          <mask id="touch-mask" maskUnits="userSpaceOnUse" x="-80" y="-80" width="720" height="720">
+            <rect x="-80" y="-80" width="720" height="720" fill="white"/>
+            <circle id="touch-light" cx="30" cy="30" r="0" fill="url(#trail-light)"/>
+          </mask>
+          <radialGradient id="raspberry" cx=".33" cy=".24" r=".8">
+            <stop stop-color="#ffb5c5"/>
+            <stop offset=".31" stop-color="#ff839d"/>
+            <stop offset=".65" stop-color="#fc5076"/>
+            <stop offset=".89" stop-color="#e63263"/>
+            <stop offset="1" stop-color="#c61f51"/>
+          </radialGradient>
+          <path id="heart" d="M16 8C12-1 1 3 1 12c0 6 10 15 15 18 5-3 15-12 15-18C31 3 20-1 16 8" fill="url(#raspberry)"/>
+          <radialGradient id="clay" cx=".35" cy=".29" r=".72">
+            <stop stop-color="#ffbf8b"/><stop offset=".48" stop-color="#f49a68"/>
+            <stop offset=".78" stop-color="#df714b"/><stop offset=".94" stop-color="#c05a37"/><stop offset="1" stop-color="#9f482d"/>
+          </radialGradient>
+          <linearGradient id="rim" x1="0" x2="1" y1=".46" y2=".51">
+            <stop stop-color="#c76445"/><stop offset=".05" stop-color="#ed9264"/><stop offset=".23" stop-color="#ffb57d"/>
+            <stop offset=".48" stop-color="#f69967"/><stop offset=".82" stop-color="#df714b"/><stop offset=".98" stop-color="#bd5330"/><stop offset="1" stop-color="#cc6942"/>
+          </linearGradient>
+          <linearGradient id="shade" x2="0" y2="1">
+            <stop stop-color="#79301b" stop-opacity=".85"/><stop offset=".35" stop-color="#a43a20" stop-opacity=".46"/>
+            <stop offset=".78" stop-color="#ab522b" stop-opacity="0"/><stop offset="1" stop-color="#a8432b" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="rimLight" x2="0" y2="1">
+            <stop stop-color="#ffd79b" stop-opacity=".8"/><stop offset=".42" stop-color="#f9864d" stop-opacity="0"/>
+            <stop offset=".82" stop-color="#b4371f" stop-opacity=".07"/><stop offset="1" stop-color="#722616" stop-opacity=".45"/>
+          </linearGradient>
+          <radialGradient id="soil"><stop stop-color="#35261c"/><stop offset=".78" stop-color="#563526"/><stop offset="1" stop-color="#804129"/></radialGradient>
+          <radialGradient id="eye" cx=".42" cy=".24" r=".76">
+            <stop stop-color="#542e23"/><stop offset=".6" stop-color="#291812"/><stop offset=".86" stop-color="#392118"/><stop offset="1" stop-color="#633426"/>
+          </radialGradient>
+          <radialGradient id="blushFace">
+            <stop stop-color="#fc6868" stop-opacity=".94"/><stop offset=".6" stop-color="#ee5852" stop-opacity=".50"/><stop offset="1" stop-color="#fc6762" stop-opacity="0"/>
+          </radialGradient>
+          <g id="openEye">
+            <ellipse cy="2.5" rx="14.8" ry="18.2" fill="#ffdb9c" opacity=".53"/>
+            <ellipse cy="-1.7" rx="14.8" ry="17.4" fill="#913c28" opacity=".48"/>
+            <ellipse rx="14.4" ry="17.3" fill="url(#eye)"/>
+            <circle cx="-4.3" cy="-7.1" r="5.1" fill="#fffcf4"/>
+            <circle cx="6" cy=".4" r="2.3" fill="#fffdf4"/>
+            <path d="M-5 12q5 3 10 0" fill="none" stroke="#f8a658" stroke-linecap="round" stroke-width="2.5" opacity=".67"/>
+          </g>
+          <g id="cheek">
+            <ellipse rx="27" ry="16.5" fill="url(#blushFace)"/>
+            <path d="M-8 1l2-4m6 5 2-4m6 4 2-4" stroke="#ffdbc2" stroke-width="2.6" stroke-linecap="round" opacity=".75"/>
+          </g>
+        <linearGradient id="green0" x1=".01" y1=".23" x2=".95" y2=".7">
+          <stop stop-color="#69a16a"/><stop offset=".34" stop-color="#486737"/>
+          <stop offset=".73" stop-color="#2b4923"/><stop offset="1" stop-color="#112f24"/>
+        </linearGradient>
+        <linearGradient id="green1" x1=".01" y1=".23" x2=".95" y2=".7">
+          <stop stop-color="#a4cc67"/><stop offset=".34" stop-color="#609b45"/>
+          <stop offset=".73" stop-color="#357340"/><stop offset="1" stop-color="#283e1d"/>
+        </linearGradient>
+        <linearGradient id="green2" x1=".01" y1=".23" x2=".95" y2=".7">
+          <stop stop-color="#86c57a"/><stop offset=".34" stop-color="#409355"/>
+          <stop offset=".73" stop-color="#2e5e37"/><stop offset="1" stop-color="#17371f"/>
+        </linearGradient>
+        <linearGradient id="green3" x1=".01" y1=".23" x2=".95" y2=".7">
+          <stop stop-color="#b3d970"/><stop offset=".34" stop-color="#87b959"/>
+          <stop offset=".73" stop-color="#448442"/><stop offset="1" stop-color="#2b5b32"/>
+        </linearGradient>
+        <linearGradient id="green4" x1=".01" y1=".23" x2=".95" y2=".7">
+          <stop stop-color="#a7b95e"/><stop offset=".34" stop-color="#6da152"/>
+          <stop offset=".73" stop-color="#547232"/><stop offset="1" stop-color="#344e24"/>
+        </linearGradient>
+        <linearGradient id="green5" x1=".01" y1=".23" x2=".95" y2=".7">
+          <stop stop-color="#638844"/><stop offset=".34" stop-color="#3a6c38"/>
+          <stop offset=".73" stop-color="#215235"/><stop offset="1" stop-color="#143523"/>
+        </linearGradient>
+        <linearGradient id="spine" x1="0" x2="1" y1=".48" y2=".5">
+          <stop stop-color="#f8eea3" stop-opacity=".46"/><stop offset=".08" stop-color="#e0e984" stop-opacity=".12"/>
+          <stop offset=".38" stop-color="#385b16" stop-opacity=".05"/><stop offset=".47" stop-color="#edf0a1" stop-opacity=".13"/>
+          <stop offset=".54" stop-color="#183719" stop-opacity=".25"/><stop offset=".9" stop-color="#57772e" stop-opacity=".14"/>
+          <stop offset="1" stop-color="#baca69" stop-opacity=".54"/>
+        </linearGradient>
+        <linearGradient id="edge" x1=".2" y1="0" x2=".21" y2="1">
+          <stop stop-color="#e1dc78"/><stop offset=".22" stop-color="#f3edb0" stop-opacity="0"/>
+          <stop offset=".74" stop-color="#1b330e" stop-opacity="0"/><stop offset="1" stop-color="#102815" stop-opacity=".62"/>
+        </linearGradient>
+        <path id="flat" d="M-5 2C-9-4-23-14-26-37Q-24-34-16-36C-21-41-29-53-27-70Q-24-66-17-66C-21-72-25-86-21-104Q-17-97-9-97Q-4-98 0-101Q5-97 11-98Q16-97 22-104Q25-88 18-68Q23-68 27-74Q30-54 19-38Q24-37 28-42C28-24 13-7 5 2Z"/>
+        <!-- Segmentos achatados, com dentes curvos, articulação estreita e eixo carnudo. -->
+        <g id="joint">
+          <use href="#flat" stroke="#284319" stroke-width="1.15" stroke-linejoin="round"/>
+          <use href="#flat" fill="url(#spine)"/>
+          <use href="#flat" fill="url(#edge)"/>
+          <path fill="#9db354" opacity=".34" d="M-2-2Q-8-16-6-46Q-5-80-2-95Q-2-63 2-23L3-6Z"/>
+          <path fill="#dfeb91" opacity=".47" d="M-2-2C-10-47 3-76-1-99C5-78-7-55-2-2"/>
+          <path fill="#183815" opacity=".28" d="M3-6Q-1-45 3-72Q6-59 3-6M7-11Q20-34 25-35Q19-23 7-11M11-38Q26-62 24-64Q23-52 11-38M12-73Q20-85 20-96Q20-80 12-73"/>
+          <g fill="none" stroke-linecap="round">
+            <path stroke="#f8f3a5" stroke-width="1.8" opacity=".74" d="M-13-9Q-22-21-24-34Q-20-32-16-34M-23-48Q-27-56-26-67Q-24-64-18-65M-21-80Q-24-92-21-101Q-16-95-10-96M-6-97L-1-99M12-97L21-102"/>
+            <path stroke="#f8f3c1" opacity=".42" stroke-width="2.2" d="M-17-78Q-20-86-19-91M-19-53Q-20-58-21-61M-15-21L-19-28M-10-42L-12-52M-11-89L-10-92"/>
+            <path stroke="#bac169" opacity=".91" stroke-width="1.35" d="M27-40Q24-36 19-37M26-72Q23-67 18-67M20-101Q21-95 20-91"/>
+            <path stroke="#d7cc76" opacity=".75" stroke-width="1.6" d="M-7-96Q-1-99 6-97"/>
+          </g>
+        </g>
+        <linearGradient id="budLight" x1=".15" y1=".82" x2=".59" y2=".06">
+          <stop stop-color="#ffc0af"/><stop offset=".32" stop-color="#ff82ae"/><stop offset=".8" stop-color="#f8278d"/>
+          <stop offset="1" stop-color="#d90f72"/>
+        </linearGradient>
+        <g id="button">
+          <path d="M-5 2Q-10-11-7-20L9-17Q10-6 4 2" fill="#c28547"/>
+          <path fill="url(#rose)" d="M-5-7C-19-15-23-47-5-64Q2-70 9-62C24-48 21-7 1-7Z"/>
+          <path fill="url(#budLight)" d="M2-6C-16-9-23-34-4-56C19-53 21-11 2-6"/>
+          <path fill="#bc1461" opacity=".43" d="M4-8Q18-28-3-54Q10-49 14-31Q17-17 4-8"/>
+          <path fill="#ffb5d3" d="M-11-47Q-12-60-2-64Q-8-56-11-47M-12-20Q-19-32-6-50Q-12-35-12-20"/>
+          <path d="M-7-7Q-12-12-13-19Q-7-15 1-14Q10-16 13-20Q11-10 4-7Q1-5-7-7" fill="#ffa38e" opacity=".67"/>
+          <path d="M-5-51Q-1-56 5-49M-11-36Q-12-33-12-29" fill="none" stroke="#ffecf6" stroke-width="2" opacity=".7"/>
+        </g>
+        <linearGradient id="ribbon">
+          <stop stop-color="#6e1625"/><stop offset=".26" stop-color="#bb3f4a"/><stop offset=".62" stop-color="#941e33"/><stop offset="1" stop-color="#571b24"/>
+        </linearGradient>
+        <linearGradient id="knot" x2=".15" y2=".95">
+          <stop stop-color="#ed8375"/><stop offset=".4" stop-color="#bb3445"/><stop offset="1" stop-color="#631522"/>
+        </linearGradient>
+        <radialGradient id="aqua" cx=".28" cy=".35" r=".72">
+          <stop stop-color="#fffeef"/><stop offset=".45" stop-color="#9dcedf"/><stop offset="1" stop-color="#468c9f"/>
+        </radialGradient>
+        <path id="drop" d="M0-15C0-11-8-5-8 1A8 8 0 0 0 8 1C8-4 1-11 0-15" fill="url(#aqua)"/>
+        <linearGradient id="rose" x2=".93" y2=".3">
+            <stop stop-color="#ffacc6"/><stop offset=".34" stop-color="#ff79ad"/><stop offset=".8" stop-color="#e2207f"/><stop offset="1" stop-color="#ad145f"/>
+          </linearGradient>
+          <linearGradient id="pink" x1=".3" y1="1" x2=".65" y2="0">
+            <stop stop-color="#ffd3c6"/><stop offset=".4" stop-color="#fb8cb9"/><stop offset=".78" stop-color="#ed3891"/><stop offset="1" stop-color="#c00866"/>
+          </linearGradient>
+          <radialGradient id="blush" cx=".49" cy=".87" r=".82">
+            <stop stop-color="#fff5da"/><stop offset=".32" stop-color="#ffb5ce"/><stop offset=".8" stop-color="#fc58a1"/><stop offset="1" stop-color="#e82388"/>
+          </radialGradient>
+          <!-- Corola tubular: camadas sobrepostas, pétalas recurvadas e filetes claros. -->
+          <g id="corolla">
+            <path fill="url(#pink)" d="M-3 2C-18-4-21-18-14-37L-9-61Q-9-82 4-91C11-86 20-74 14-58C14-58 35-33 7-5Z"/>
+            <path fill="url(#blush)" d="M1-10Q-4-61-33-76C-42-66-36-44-23-35Q-5-26 1-10M-1-9C3-42 19-64 34-72C46-61 34-36 19-31Z"/>
+            <path fill="url(#rose)" d="M-1-8C-5-33-33-29-51-53Q-52-28-28-25Q-11-23-1-8M1-13Q35-33 51-51Q57-29 31-25Q6-19 1-13"/>
+            <path fill="url(#blush)" d="M-3-12C-18-29-40-19-46-29C-48-13-32-5-24-9Z M1-14C16-35 42-16 48-30C52-15 35-4 29-8Z"/>
+            <path fill="url(#pink)" d="M-1-10C-4-32-29-42-19-65Q-8-68 1-48Q3-71 21-71C29-57 14-38-1-10"/>
+            <path fill="url(#blush)" d="M-2-10C-4-26-26-40-35-34Q-35-10-2-10M1-12C12-46 30-46 38-42C37-22 20-23 1-12"/>
+            <path fill="url(#pink)" d="M-1-11Q-14-23-30-11Q-45-1-46-14C-52 2-27 12-1-11M0-11Q17-24 31-11Q42-2 46-13C51 4 27 9 0-11"/>
+            <path fill="url(#rose)" d="M-3-9C-24-24-32 10-27 13Q-18 25-3-9M5-12Q35-10 25 13Q13 18 5-12"/>
+            <g fill="none" stroke-linecap="round">
+              <path d="M-12-60Q-15-76 4-89M-31-69Q-32-56-20-45M5-48Q13-65 19-68M20-36Q30-41 36-41M7-15Q21-22 36-12M-30-32Q-16-30-9-20" stroke="#ffdeed" stroke-width="2.2" opacity=".65"/>
+              <path d="M0-22Q23-56 32-64M0-17Q14-36 26-37M-3-30Q-21-46-28-60M2-34Q0-60 8-74" stroke="#bc0a68" opacity=".58"/>
+            </g>
+            <path fill="url(#blush)" d="M-1-16C-17-13-24 10-11 19Q-1 29 9 22Q20 9 14-5Q9-18-1-16"/>
+            <g fill="none" stroke="#fff4cc" stroke-linecap="round" stroke-width="1.45">
+              <path d="M0-15Q-2-33-13-47M2-15Q-5-38-3-51M0-14Q-2-40 7-48M0-15Q4-33-8-50M0-17Q4-34 12-40M0-16Q-4-36-17-41"/>
+              <path d="M-1-15Q-6-42-19-52" stroke="#d40c6b" stroke-width="2.3"/>
+            </g>
+            <path d="M-23-56l4 5 1-7" stroke="#c60169" stroke-width="3.1" stroke-linecap="round" fill="none"/>
+            <path d="M-14-48l1 2M-4-52l1 2M7-49l-1 2M-8-52v2M12-41l-1 2M-18-42l2 2" stroke="#ffe597" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <!-- Flor central vista de lado, com as pétalas compridas da Schlumbergera. -->
+          <g id="tube">
+            <path fill="url(#pink)" d="M-5-3Q-18-37-12-79C-10-99 1-112 6-110C18-104 18-75 13-54Q10-24 5-6Z"/>
+            <path fill="url(#blush)" d="M-4-7Q-2-75 28-92Q38-77 21-48ZM3-6C-4-60-32-82-47-65Q-23-66-4-15Z"/>
+            <path fill="url(#rose)" d="M0-12C-23-43-16-89 1-93C19-96 15-49 0-12"/>
+            <path fill="url(#blush)" d="M-3-7Q-2-55 33-72Q38-53 20-40L-1-8M0-2Q-8-45-39-45Q-37-30-25-24Z"/>
+            <path fill="url(#pink)" d="M-4 0Q-13-34-12-58Q-13-78 3-89C17-75 5-40 3-4Z"/>
+            <path fill="url(#blush)" d="M1-7C16-46 46-42 51-24C36-32 19-24 1-7M-3-7C-12-40-38-33-46-20Q-21-26-3-7"/>
+            <path fill="url(#rose)" d="M-3-4Q-4-32-30-54C-12-49-9-24-3-4"/>
+            <path fill="url(#blush)" d="M-1-7C-30-27-48 5-32 10Q-18 17-1-7M0-9C19-26 37-19 39-5L33-6L36 0Q12-7 0-9Z"/>
+            <path fill="url(#blush)" d="M-1-9C-20-10-14 16-6 22Q7 33 15 18Q23-9-1-9Z"/>
+            <path d="M-7-84Q-6-101 5-107M-10-58Q-9-81 2-86M16-69Q19-80 27-87M13-41Q21-59 31-66M9-21Q31-41 47-27M-10-5Q3-12 13-3" fill="none" stroke="#ffe2e7" stroke-width="2.3" stroke-linecap="round" opacity=".6"/>
+          </g>
+        </defs>
+        <g id="pot">
+          <path fill="url(#clay)" d="M144 371Q141 425 164 494C176 528 208 535 280 535S383 530 396 494Q418 425 416 371Z"/>
+          <path d="M145 380Q145 448 173 506Q143 474 144 380" fill="#ffdda6" opacity=".53"/>
+          <path d="M160 411Q161 446 172 468Q176 451 174 414" fill="#ffda98" opacity=".29"/>
+          <path d="M168 475C169 492 184 511 207 517" fill="none" stroke="#ffc38d" stroke-width="3" stroke-linecap="round" opacity=".52"/>
+          <path d="M409 423Q409 481 381 507" fill="none" stroke="#ffb66c" stroke-width="2" opacity=".5"/>
+          <path d="M144 370Q144 395 150 428Q279 469 410 428Q416 391 416 370Z" fill="url(#shade)"/>
+          <path d="M143 382C135 440 407 441 417 382" fill="#8a311c" opacity=".23"/>
+          <path id="lip" d="M131 346C131 329 204 319 280 319S429 328 429 346L426 381Q425 394 404 400C351 417 206 417 156 400Q135 395 134 381Z" fill="url(#rim)"/>
+          <use href="#lip" fill="url(#rimLight)"/>
+          <ellipse cx="280" cy="346" rx="148" ry="28" fill="#ffb982"/>
+          <ellipse cx="280" cy="346" rx="136" ry="22" fill="#9d492d"/>
+          <ellipse cx="280" cy="350" rx="133" ry="19" fill="url(#soil)"/>
+          <path fill="none" stroke="#c18a59" stroke-width="3" stroke-linecap="round" opacity=".75" d="M165 350l5-1m14 7 3 1m10-15 3-1m26 17-5 1m49-3 3-1m15 6 3-1m19-8h4m-19-9 5-1m33 9 2 1m-118-6 2-1m140 11 8 1m14-4h5"/>
+          <path d="M133 346C131 380 429 384 428 346" stroke="#ffcd91" stroke-width="2.8" opacity=".72" fill="none"/>
+          <path d="M136 365C141 397 415 400 424 366" fill="none" stroke="#86362a" stroke-width="8" opacity=".5"/>
+          <path d="M136 363C141 395 415 398 425 364" fill="none" stroke="url(#ribbon)" stroke-width="7.5"/>
+          <path d="M136 361C141 393 415 396 425 362" fill="none" stroke="#ff8976" stroke-width="1.6" opacity=".63"/>
+          <g transform="translate(382 384) rotate(-12) scale(.92)">
+            <path fill="#71291c" opacity=".36" d="M1 4C-19 10-12 44-32 56L-21 56Q-11 53-10 34L3 11Q9 39 28 48L32 36Q10 30 5 4Z"/>
+            <path fill="url(#ribbon)" d="M-3-2C-19 4-14 40-35 51L-26 50L-25 57C-7 42-16 24 3 2M0 3C3 23 10 43 29 47L26 39L33 38Q9 30 5-2Z"/>
+            <path d="M-3 1C-5 3-24 6-38 0Q-48-7-38-15C-28-23-6-8-3 1M-3 1Q7-21 30-22Q44-18 37-6Q26 6-3 1" fill="#691425" fill-rule="evenodd"/>
+            <path d="M-1 1Q-26-21-39-5Q-46-17-33-19C-20-22-3-9-1 1M0-1Q24-30 38-15Q42-27 28-26C13-26 4-12 0-1" fill="url(#knot)"/>
+            <path d="M-2-1Q-27 13-42-10C-44 4-28 11-2 2M0 2Q31 3 38-19C46 1 17 10 0 2" fill="url(#ribbon)"/>
+            <path d="M-2-2Q-19-21-36-17M4-4Q20-25 31-23M-8 9Q-15 18-16 28M6 11Q14 32 22 33" stroke="#f19175" fill="none" stroke-width="1.3" opacity=".84"/>
+            <rect x="-7" y="-6" width="13" height="13" rx="4" fill="url(#knot)" transform="rotate(9)"/>
+          </g>
+          <g fill="#a8492d" opacity=".33">
+            <circle cx="169" cy="424" r="1.25"/><circle cx="181" cy="432" r="2"/><circle cx="187" cy="425" r=".85"/>
+            <circle cx="331" cy="502" r="1.65"/><circle cx="306" cy="508" r=".9"/><circle cx="341" cy="504" r="1"/>
+            <circle cx="370" cy="445" r="1.4"/><circle cx="373" cy="438" r="1"/><circle cx="229" cy="514" r="1.1"/>
+            <circle cx="189" cy="487" r="1.4"/><circle cx="199" cy="490" r="1.7"/><circle cx="242" cy="430" r="1.1"/>
+            <circle cx="259" cy="423" r=".95"/><circle cx="295" cy="427" r="1.3"/><circle cx="298" cy="431" r=".9"/>
+          </g>
+        </g>
+        <g id="face" transform="translate(280 459)">
+          <g class="cheeks">
+            <use href="#cheek" x="-80" y="13"/><use href="#cheek" x="80" y="13"/>
+          </g>
+          <g id="gaze">
+            <g id="blink"><use href="#openEye" x="-56"/><use href="#openEye" x="56"/></g>
+          </g>
+          <g fill="none" stroke="#432217" stroke-linecap="round">
+            <path class="squint" stroke-width="7.4" d="M-70 3Q-56-16-42 3M42 3Q56-16 70 3"/>
+            <path class="rest" stroke-width="6.4" d="M-70-2Q-56 12-42-2M42-2Q56 12 70-2"/>
+            <path class="smile" stroke-width="5.7" d="M-14 9C-8 21 9 21 14 9"/>
+            <path class="grin" stroke-width="4" fill="#552922" d="M-19 7Q0 10 19 7C15 34-15 34-19 7Z"/>
+            <path class="grin" stroke="none" fill="#fd8581" d="M-11 20Q-2 12 11 20Q0 30-11 20"/>
+            <ellipse class="gasp" cy="14" rx="8" ry="9.5" fill="#54281c" stroke="none"/>
+          </g>
+        </g>
+        <g id="sway">
+        <g id="crown">
+        <g id="foliage">
+        <g id="stems">
+          <use href="#joint" fill="url(#green0)" transform="translate(261 353) rotate(-29.181) scale(0.962 0.882)"/>
+          <use href="#joint" fill="url(#green1)" transform="translate(218 276) rotate(-15.313) scale(-0.849 0.871)"/>
+          <use href="#joint" fill="url(#green4)" transform="translate(195 192) rotate(-26.565) scale(0.736 0.76)"/>
+          <use href="#joint" fill="url(#green0)" transform="translate(284 354) rotate(24.944) scale(1.17 0.948)"/>
+          <use href="#joint" fill="url(#green2)" transform="translate(324 268) rotate(18.435) scale(-0.887 0.885)"/>
+          <use href="#joint" fill="url(#green4)" transform="translate(352 184) rotate(38.928) scale(0.642 0.668)"/>
+          <use href="#joint" fill="url(#green0)" transform="translate(310 351) rotate(47.726) scale(1 0.743)"/>
+          <use href="#joint" fill="url(#green1)" transform="translate(365 301) rotate(64.335) scale(0.925 0.854)"/>
+          <use href="#joint" fill="url(#green4)" transform="translate(442 264) rotate(126.87) scale(0.717 0.6)"/>
+          <use href="#joint" fill="url(#green2)" transform="translate(238 349) rotate(-53.005) scale(1.075 0.914)"/>
+          <use href="#joint" fill="url(#green3)" transform="translate(165 294) rotate(-45.988) scale(0.792 0.82)"/>
+          <use href="#joint" fill="url(#green5)" transform="translate(272 349) rotate(-15.945) scale(-0.868 1.019)"/>
+          <use href="#joint" fill="url(#green2)" transform="translate(244 251) rotate(13.431) scale(0.868 0.689)"/>
+          <use href="#joint" fill="url(#green1)" transform="translate(281 347) rotate(4.289) scale(1.113 0.802)"/>
+          <use href="#joint" fill="url(#green0)" transform="translate(287 267) rotate(12.947) scale(-1.057 0.893)"/>
+          <use href="#joint" fill="url(#green3)" transform="translate(307 180) rotate(-4.686) scale(0.792 0.612)"/>
+          <use href="#joint" fill="url(#green5)" transform="translate(300 347) rotate(27.061) scale(-0.792 1.033)"/>
+          <use href="#joint" fill="url(#green3)" transform="translate(347 255) rotate(55.46) scale(0.943 0.935)"/>
+          <use href="#joint" fill="url(#green1)" transform="translate(260 346) rotate(-35.838) scale(1 0.888)"/>
+          <use href="#joint" fill="url(#green2)" transform="translate(208 274) rotate(-49.591) scale(-1.057 0.972)"/>
+          <use href="#joint" fill="url(#green1)" transform="translate(134 211) rotate(-48.094) scale(0.604 0.524)"/>
+          <use href="#joint" fill="url(#green0)" transform="translate(212 278) rotate(-95.711) scale(0.755 0.804)"/>
+          <use href="#joint" fill="url(#green1)" transform="translate(132 286) rotate(-110.266) scale(0.755 0.693)"/>
+          <use href="#joint" fill="url(#green0)" transform="translate(264 354) rotate(-59.859) scale(0.868 0.717)"/>
+          <use href="#joint" fill="url(#green3)" transform="translate(202 318) rotate(-52.98) scale(-0.925 0.764)"/>
+          <use href="#joint" fill="url(#green1)" transform="translate(141 272) rotate(-70.292) scale(0.755 0.712)"/>
+          <use href="#joint" fill="url(#green2)" transform="translate(286 356) rotate(47.779) scale(0.887 0.729)"/>
+          <use href="#joint" fill="url(#green1)" transform="translate(340 307) rotate(31.43) scale(-0.868 0.844)"/>
+          <use href="#joint" fill="url(#green4)" transform="translate(384 235) rotate(18.97) scale(0.83 0.677)"/>
+          <use href="#joint" fill="url(#green5)" transform="translate(341 307) rotate(81.973) scale(0.925 0.788)"/>
+          <use href="#joint" fill="url(#green4)" transform="translate(419 296) rotate(120.379) scale(0.792 0.672)"/>
+          <use href="#joint" fill="url(#green2)" transform="translate(246 349) rotate(-6.87) scale(0.887 0.836)"/>
+          <use href="#joint" fill="url(#green3)" transform="translate(236 266) rotate(-27.801) scale(-0.679 0.622)"/>
+          <use href="#joint" fill="url(#green0)" transform="translate(284 355) rotate(-8.489) scale(-1.019 0.677)"/>
+          <use href="#joint" fill="url(#green2)" transform="translate(274 288) rotate(-8.13) scale(0.849 0.778)"/>
+          <use href="#joint" fill="url(#green1)" transform="translate(263 211) rotate(17.301) scale(0.717 0.639)"/>
+          <use href="#joint" fill="url(#green5)" transform="translate(248 351) rotate(-63.435) scale(-0.811 0.738)"/>
+          <use href="#joint" fill="url(#green4)" transform="translate(182 318) rotate(-92.322) scale(0.792 0.741)"/>
+          <use href="#joint" fill="url(#green3)" transform="translate(108 321) rotate(-149.931) scale(0.66 0.659)"/>
+          <use href="#joint" fill="url(#green0)" transform="translate(294 353) rotate(66.425) scale(0.868 0.6)"/>
+          <use href="#joint" fill="url(#green2)" transform="translate(349 329) rotate(101.659) scale(-0.83 0.643)"/>
+          <use href="#joint" fill="url(#green4)" transform="translate(412 342) rotate(153.02) scale(0.736 0.617)"/>
+          <use href="#joint" fill="url(#green2)" transform="translate(287 356) rotate(19.904) scale(0.849 0.617)"/>
+          <use href="#joint" fill="url(#green3)" transform="translate(308 298) rotate(27.613) scale(0.717 0.734)"/>
+          <use href="#joint" fill="url(#green1)" transform="translate(272 357) rotate(-42.825) scale(0.83 0.559)"/>
+          <use href="#joint" fill="url(#green4)" transform="translate(234 316) rotate(-59.036) scale(-0.679 0.583)"/>
+        </g>
+        <g transform="translate(255 254) rotate(-63) scale(1.15)">
+          <g id="ladybird">
+            <ellipse rx="11" ry="2.5" fill="#4a271c" opacity=".52"/>
+            <g fill="#30241e" stroke="#30241e" stroke-linecap="round">
+              <path d="M-5-4-7 0M-1-3v4M3-3l1 4M7-5l2 4M-10-6l-4-4M-10-5l-5 1" fill="none" stroke-width="1.2"/>
+              <circle cx="-8" cy="-5" r="4"/>
+              <path fill="#d93a20" d="M-6-3Q-9-13 1-13Q11-13 10-3Q1 1-6-3"/>
+              <circle cy="-5" r="1.4"/><circle cx="4" cy="-10" r="1.5"/><circle cx="7" cy="-5" r="1"/>
+              <ellipse cx="-3" cy="-10" rx="2" ry="1.3" fill="#ffb77f" stroke="none"/>
+            </g>
+          </g>
+        </g>
+        </g>
+        <g id="tips">
+          <g class="tip" transform="translate(302 119) rotate(9) scale(0.98)">
+            <g class="bud"><use href="#button"/></g>
+            <g class="flower"><use href="#tube"/></g>
+          </g>
+          <g class="tip" transform="translate(134 211) rotate(-49) scale(1.03)">
+            <g class="bud"><use href="#button"/></g>
+            <g class="flower"><use href="#corolla" transform="scale(-1 1)"/></g>
+          </g>
+          <g class="tip" transform="translate(406 171) rotate(52) scale(0.95)">
+            <g class="bud"><use href="#button"/></g>
+            <g class="flower"><use href="#tube"/></g>
+          </g>
+          <g class="tip" transform="translate(207 211) rotate(-8) scale(0.68)">
+            <g class="bud"><use href="#button"/></g>
+            <g class="flower"><use href="#tube"/></g>
+          </g>
+          <g class="tip" transform="translate(74 248) rotate(-107) scale(0.56)">
+            <g class="bud"><use href="#button"/></g>
+            <g class="flower"><use href="#tube"/></g>
+          </g>
+          <g class="tip" transform="translate(477 330) rotate(113) scale(0.65)">
+            <g class="bud"><use href="#button"/></g>
+            <g class="flower"><use href="#corolla" transform="scale(-1 1)"/></g>
+          </g>
+          <g class="tip" transform="translate(75 378) rotate(-151) scale(0.65)">
+            <g class="bud"><use href="#button"/></g>
+            <g class="flower"><use href="#tube"/></g>
+          </g>
+          <g class="tip" transform="translate(342 233) rotate(14) scale(0.61)">
+            <g class="bud"><use href="#button"/></g>
+            <g class="flower"><use href="#corolla"/></g>
+          </g>
+        </g>
+        </g>
+        </g>
+        <g id="touch-hearts" aria-hidden="true"></g>
+        <g id="water" aria-hidden="true">
+          <use href="#drop" x="202" y="215"/><use href="#drop" x="247" y="238"/><use href="#drop" x="316" y="177"/>
+          <use href="#drop" x="368" y="224"/><use href="#drop" x="278" y="274"/><use href="#drop" x="228" y="180"/>
+          <use href="#drop" x="301" y="199"/><use href="#drop" x="336" y="266"/><use href="#drop" x="183" y="260"/>
+        </g>
+      </svg>
+      <canvas id="pollen" aria-hidden="true"></canvas>
+      <button type="button" id="caress" class="stroke" aria-label="Acariciar a planta" aria-describedby="hint-text"></button>
+    </div>
+    <section class="dedication" aria-live="polite" aria-relevant="additions text">
+      <label class="hint" for="caress">
+        <svg viewBox="0 0 28 28" aria-hidden="true">
+          <path d="M10 15V8a1.8 1.8 0 1 1 3.6 0v5.3c.4-2.4 3.3-2.3 3.3.2v.6c.4-2.2 3.3-1.6 3.3.5v.7c.5-2 3.2-1.3 3.2.6v3.4c0 3.8-2.5 6-6.1 6h-1.9c-2.8 0-4.1-1.1-6-3.1l-4.8-5.3c-1.6-2.1 1-3.9 2.8-2.2l2.6 2.4Z"/>
+          <path d="M5 10 2 7l3-3M18 10l3-3-3-3M2 7h5m9 0h5"/>
+        </svg>
+        <span id="hint-text">Podes fazer-me uma festinha.</span>
+      </label>
+      <div class="letter">
+      <div id="line">
+        <p id="message">
+          <span>Às vezes, tudo muda de repente.</span>
+          Mas cada uma de nós tem o seu tempo para florir.
+        </p>
+      </div>
+      <p id="now">O meu é agora.</p>
+      <div id="words">
+        <p>Confesso que tive uma ajudinha da inteligência artificial para florir no teu ecrã…</p>
+        <p>Mas o carinho de quem se lembrou de ti é <b>100% humano.</b> ♡</p>
+        <p>Agora abre a saca… Reconheces-me? <strong>Sou eu, de verdade!</strong></p>
+        <p>E vou contigo para casa, para florirmos juntas em muitos Natais.</p>
+        <p class="wish">Feliz Natal! <svg aria-hidden="true" viewBox="0 0 32 32"><use href="#heart"/></svg></p>
+        <p class="signature">Com carinho, a tua amiga secreta
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 21C9 17 2 13 2 7.7C2 1.8 9 2.8 12 9C13.3 2 21.7 1.4 22 7C22.3 12 14.5 18.5 12 21Z"/>
+          </svg>
+        </p>
+      </div>
+      </div>
+    </section>
+    <button class="repeat" type="button" aria-label="Voltar a ver a floração" title="Voltar a ver a floração">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.6 9a8 8 0 1 1 .8 7.6M4 4v5.3h5.3"/>
+      </svg>
+    </button>
+  </main>
+</body>
+</html>
